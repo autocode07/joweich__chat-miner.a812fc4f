@@ -178,7 +178,8 @@ class WhatsAppParser(Parser):
 class FacebookMessengerParser(Parser):
     def _read_raw_messages_from_file(self):
         with self._file.open(encoding="utf-8") as f:
-            self._raw_messages = json.load(f)["messages"]
+            json_data = json.load(f)
+            self._raw_messages = json_data["messages"]
 
     def _parse_message(self, mess):
         if "type" in mess and mess["type"] == "Share":
