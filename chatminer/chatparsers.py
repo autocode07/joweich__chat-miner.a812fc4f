@@ -231,7 +231,7 @@ class InstagramJsonParser(Parser):
             self._logger.warning("Skipped message with unknown format: %s", mess)
             return None
 
-        time = datetime.datetime.fromtimestamp(mess["timestamp_ms"] / 1000)
+        time = datetime.datetime.fromtimestamp(mess["timestamp_ms"] * 1000)
         author = mess["sender_name"].encode("latin-1").decode("utf-8")
         body = body.encode("latin-1").decode("utf-8")
         return ParsedMessage(time, author, body)
