@@ -237,7 +237,7 @@ class InstagramJsonParser(Parser):
         return ParsedMessage(time, author, body)
 
 
-class TelegramJsonParser(Parser):
+class TelegramJsonParser():
     def __init__(self, filepath, chat_name=None):
         super().__init__(filepath)
         self.chat_name = chat_name
