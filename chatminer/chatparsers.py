@@ -198,9 +198,6 @@ class FacebookMessengerParser(Parser):
 
 
 class InstagramJsonParser(Parser):
-    def _read_raw_messages_from_file(self):
-        with self._file.open(encoding="utf-8") as f:
-            self._raw_messages = json.load(f)["messages"]
 
     def _parse_message(self, mess):
         if "share" in mess:
@@ -235,6 +232,9 @@ class InstagramJsonParser(Parser):
         author = mess["sender_name"].encode("latin-1").decode("utf-8")
         body = body.encode("latin-1").decode("utf-8")
         return ParsedMessage(time, author, body)
+    def _read_raw_messages_from_file(self):
+        with self._file.open(encoding="utf-8") as f:
+            self._raw_messages = json.load(f)["messages"]
 
 
 class TelegramJsonParser(Parser):
