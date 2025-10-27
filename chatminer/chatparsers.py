@@ -329,9 +329,23 @@ class WhatsAppDateFormat:
 
     def _infer_yearfirst(self, mess):
         datestr = mess.split(self.date_author_sep, 1)[0]
+    
         if self.has_brackets:
             datestr = datestr.lstrip("[").rstrip("]")
-        return int(datestr.split(self.date_sep)[0]) >= 100
+    
+        # Split by date separator and get the first component
+        date_components = datestr.split(self.date_sep)
+        first_component = date_components[0]
+    
+        # Extract just the numeric part
+        first_num = int(first_component)
+    
+        # If first component is 4 digits and looks like a year, it's year-first
+        # Otherwise, it's likely day or month first
+        if len(first_component) == 4 and first_num > 1900:
+            return True
+        else:
+            return False
 
     def _infer_dayfirst(self, raw_messages):
         max_first = 0
