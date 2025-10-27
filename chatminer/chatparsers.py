@@ -198,9 +198,6 @@ class FacebookMessengerParser(Parser):
 
 
 class InstagramJsonParser(Parser):
-    def _read_raw_messages_from_file(self):
-        with self._file.open(encoding="utf-8") as f:
-            self._raw_messages = json.load(f)["messages"]
 
     def _parse_message(self, mess):
         if "share" in mess:
