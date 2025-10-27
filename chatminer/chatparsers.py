@@ -203,30 +203,13 @@ class InstagramJsonParser(Parser):
             self._raw_messages = json.load(f)["messages"]
 
     def _parse_message(self, mess):
-        if "share" in mess:
-            body = "sentshare"
-        elif "photos" in mess:
-            body = "sentphoto"
-        elif "videos" in mess:
-            body = "sentvideo"
-        elif "audio_files" in mess:
-            body = "sentaudio"
-        elif "content" in mess:
-            if any(
-                flag in mess["content"]
-                for flag in (
-                    " to your message",
-                    " in the poll.",
-                    " created a poll: ",
-                    " liked a message",
-                    "This poll is no longer available.",
-                    "'s poll has multiple updates.",
-                )
-            ):
-                return None
+        """TODO: Implement this function"""
+        if "content" in mess:
             body = mess["content"]
-        elif all(key in ("sender_name", "timestamp_ms", "reactions") for key in mess):
-            body = "disappearingmessage"
+        elif "share" in mess and "link" in mess["share"]:
+            body = mess["share"]["link"]
+        elif "media" in mess:
+            body = "<Media>"
         else:
             self._logger.warning("Skipped message with unknown format: %s", mess)
             return None
