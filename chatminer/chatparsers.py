@@ -238,9 +238,6 @@ class InstagramJsonParser(Parser):
 
 
 class TelegramJsonParser(Parser):
-    def __init__(self, filepath, chat_name=None):
-        super().__init__(filepath)
-        self.chat_name = chat_name
 
     def _read_raw_messages_from_file(self):
         with self._file.open(encoding="utf-8") as f:
