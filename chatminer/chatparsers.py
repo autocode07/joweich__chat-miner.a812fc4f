@@ -186,13 +186,12 @@ class FacebookMessengerParser(Parser):
         elif "sticker" in mess:
             body = mess["sticker"]["uri"]
         elif "content" in mess:
-            body = mess["content"]
+            pass
         else:
             self._logger.warning("Skipped message with unknown format: %s", mess)
             return None
 
         time = datetime.datetime.fromtimestamp(mess["timestamp_ms"] / 1000)
-        author = mess["sender_name"].encode("latin-1").decode("utf-8")
         body = body.encode("latin-1").decode("utf-8")
         return ParsedMessage(time, author, body)
 
