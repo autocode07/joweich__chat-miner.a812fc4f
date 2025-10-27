@@ -238,9 +238,6 @@ class InstagramJsonParser(Parser):
 
 
 class TelegramJsonParser(Parser):
-    def __init__(self, filepath, chat_name=None):
-        super().__init__(filepath)
-        self.chat_name = chat_name
 
     def _read_raw_messages_from_file(self):
         with self._file.open(encoding="utf-8") as f:
@@ -268,6 +265,9 @@ class TelegramJsonParser(Parser):
                 "Chat %s was not found.",
                 self.chat_name if self.chat_name else "Saved Messages",
             )
+    def __init__(self, filepath, chat_name=None):
+        super().__init__(filepath)
+        self.chat_name = chat_name
 
     def _parse_message(self, mess):
         if "from" in mess and "text" in mess:
